@@ -8,7 +8,6 @@ import com.mongodb.client.model.ReplaceOptions;
 import org.bson.Document;
 import org.reactivestreams.Publisher;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
@@ -46,7 +45,6 @@ public class CollectionService {
                                            String enrichingKey,
                                            URI enrichingUri) {
         return template.findAll(Document.class, collectionName)
-                .onBackpressureBuffer(properties.bufferMaxSize())
                 .flatMap(document -> enrich(document, enrichingKey, enrichingUri))
                 .map(CollectionService::toReplaceOneModel)
                 .window(properties.bulkSize())

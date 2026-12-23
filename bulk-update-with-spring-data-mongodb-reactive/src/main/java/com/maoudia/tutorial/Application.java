@@ -6,10 +6,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.ExitCodeGenerator;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.data.mongo.MongoReactiveRepositoriesAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.data.mongodb.autoconfigure.DataMongoReactiveRepositoriesAutoConfiguration;
 
-@SpringBootApplication(exclude = MongoReactiveRepositoriesAutoConfiguration.class)
+@SpringBootApplication(exclude = DataMongoReactiveRepositoriesAutoConfiguration.class)
 @EnableConfigurationProperties(AppProperties.class)
 public class Application implements CommandLineRunner, ExitCodeGenerator {
     private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
@@ -29,7 +29,7 @@ public class Application implements CommandLineRunner, ExitCodeGenerator {
     @Override
     public void run(final String... args) {
         service.enrichAll(properties.collectionName(), properties.enrichingKey(), properties.enrichingUri())
-                .doOnSubscribe(unused -> LOGGER.info("------------------< Staring Collection Enriching Command >-------------------"))
+                .doOnSubscribe(unused -> LOGGER.info("------------------< Starting Collection Enriching Command >-------------------"))
                 .doOnNext(bulkWriteResult -> LOGGER.info("Bulk write result with {} modified document(s)", bulkWriteResult.getModifiedCount()))
                 .doOnError(throwable -> {
                     exitCode = 1;
