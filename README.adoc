@@ -27,4 +27,34 @@ image:https://img.shields.io/badge/license-MIT-blue.svg[MIT License, link=#copyr
 image:{url-repo}/actions/workflows/ci.yml/badge.svg[Build Status (GitHub Actions), link={url-repo}/actions/workflows/ci.yml]
 endif::[]
 
-Some of the source code for https://www.maoudia.com/[maoudia.com]
+The source code of the tutorials on https://www.maoudia.com/[maoudia.com]. Each folder is a standalone Maven project, tested on every push.
+
+[cols="2,3"]
+|===
+|Project |Article
+
+|link:bulk-update-with-spring-data-mongodb-reactive[bulk-update-with-spring-data-mongodb-reactive]
+|https://www.maoudia.com/blog/bulk-update-with-spring-data-mongodb-reactive/[Bulk Update With Spring Data MongoDB Reactive]
+
+|link:reactor-disposable-management[reactor-disposable-management]
+|https://www.maoudia.com/blog/reactor-disposable-management/[Reactor Disposable Management: Composite and Swap]
+
+|link:reactor-expand-vs-expanddeep[reactor-expand-vs-expanddeep]
+|https://www.maoudia.com/blog/reactor-expand-vs-expanddeep/[Reactor Expand vs ExpandDeep: Directory Traversal Strategies]
+
+|link:spring-boot-error-server-configuration[spring-boot-error-server-configuration]
+|https://www.maoudia.com/blog/spring-boot-error-server-configuration/[Spring Boot Error Server Configuration]
+
+|link:spring-boot-logback-async-logging[spring-boot-logback-async-logging]
+|https://www.maoudia.com/blog/spring-boot-logback-async-logging/[Spring Boot Logback Async Logging]
+|===
+
+== Run a project
+
+You need JDK 25 and Maven 3.9 or later. The MongoDB project also needs Docker, for its tests and its `docker-compose.yml`.
+
+[source,shell]
+----
+cd spring-boot-error-server-configuration
+mvn verify
+----

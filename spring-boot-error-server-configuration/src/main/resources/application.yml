@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: spring-boot-error-server-configuration
+  web:
+    error:
+      include-binding-errors: never
+      include-exception: false
+      include-message: never
+      include-path: always
+      include-stacktrace: never
+      path: /error
+      whitelabel:
+        enabled: true
+---
+spring:
+  config:
+    activate:
+      on-profile: local, test, dev
+  web:
+    error:
+      include-binding-errors: always
+      include-exception: true
+      include-message: always
+      include-stacktrace: always
+---
+spring:
+  config:
+    activate:
+      on-profile: qa, staging
+  web:
+    error:
+      include-binding-errors: on-param
+      include-exception: true
+      include-message: on-param
+      include-stacktrace: on-param
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  web:
+    error:
+      include-path: never
+      whitelabel:
+        enabled: false
