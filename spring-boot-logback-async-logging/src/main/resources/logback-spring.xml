@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Default Spring Boot patterns and properties -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <!-- logging.file.name or logging.file.path, otherwise spring.log in the temporary directory -->
+    <property name="LOG_FILE" value="${LOG_FILE:-${LOG_PATH:-${LOG_TEMP:-${java.io.tmpdir:-/tmp}}}/spring.log}"/>
+    <!-- Default CONSOLE and FILE appenders -->
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+    <include resource="org/springframework/boot/logging/logback/file-appender.xml"/>
+
+    <!-- Every setting is shown here with its default value -->
+    <appender name="ASYNC_CONSOLE" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="CONSOLE"/>
+        <queueSize>256</queueSize>
+        <!-- Defaults to queueSize / 5 -->
+        <discardingThreshold>51</discardingThreshold>
+        <!-- Set to true if the pattern uses %class, %method, %line or %file: they print "?" otherwise -->
+        <includeCallerData>false</includeCallerData>
+        <!-- Milliseconds given to the queue to empty when the application stops -->
+        <maxFlushTime>1000</maxFlushTime>
+        <neverBlock>false</neverBlock>
+    </appender>
+
+    <!-- The file keeps every event: the application waits when the queue is full -->
+    <appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="FILE"/>
+        <discardingThreshold>0</discardingThreshold>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="ASYNC_CONSOLE"/>
+        <appender-ref ref="ASYNC_FILE"/>
+    </root>
+</configuration>

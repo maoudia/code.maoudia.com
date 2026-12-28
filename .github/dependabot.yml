@@ -5,7 +5,15 @@
 
 version: 2
 updates:
-  - package-ecosystem: "maven" # See documentation for possible values
-    directory: "/bulk-update-with-spring-data-mongodb-reactive" # Location of package manifests
+  - package-ecosystem: "maven"
+    directories:
+      - "/*"
     schedule:
-      interval: "monthly" # Check for updates every month
+      interval: "monthly"
+    groups:
+      maven:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

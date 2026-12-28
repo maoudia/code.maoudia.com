@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: spring-boot-logback-async-logging
+logging:
+  file:
+    name: target/app.log

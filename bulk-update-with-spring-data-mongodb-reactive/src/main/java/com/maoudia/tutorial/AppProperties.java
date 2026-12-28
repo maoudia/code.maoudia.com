@@ -24,13 +24,6 @@ public record AppProperties(
         int bulkSize,
 
         /*
-         * The maximum buffer size configuration.
-         */
-        @DefaultValue("1024")
-        @Positive
-        int bufferMaxSize,
-
-        /*
          * The name of the collection.
          */
         @NotBlank

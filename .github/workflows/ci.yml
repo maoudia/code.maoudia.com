@@ -8,9 +8,8 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
   workflow_dispatch:
 
-env:
-  COMMIT_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-  BRANCH: ${{ github.event_name == 'pull_request' && format('refs/heads/{0}', github.event.pull_request.head.ref) || github.ref }}
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -18,25 +17,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
-    - run: 'wget https://github.com/docker/compose/releases/download/v2.22.0/docker-compose-linux-x86_64'
-    - run: 'sudo mv docker-compose-linux-x86_64 /usr/libexec/docker/cli-plugins/docker-compose'
-    - run: 'sudo chmod +x /usr/libexec/docker/cli-plugins/docker-compose'
-    - name: Set up JDK 21 for x64
-      uses: actions/setup-java@v3
+    - name: Checkout code
+      uses: actions/checkout@v7
+    - name: Set up JDK 25
+      uses: actions/setup-java@v6
       with:
-        java-version: '21'
+        java-version: '25'
         distribution: 'temurin'
-        architecture: x64
         cache: maven
-    - name: Build and test Maven projects
+    - name: Build and test every project
       run: |
-        for project in $(find . -name "pom.xml" -exec dirname {} \;); do
-          echo "Building and testing project in folder: $project"
-          (cd "$project" && mvn --batch-mode --update-snapshots --no-transfer-progress verify -Dspring.profiles.active=test)
-          if [ $? -ne 0 ]; then
-            echo "Failed to build or test project in folder: $project"
-            exit 1
-          fi
+        for pom in */pom.xml; do
+          echo "::group::$(dirname "$pom")"
+          mvn --batch-mode --no-transfer-progress --file "$pom" verify
+          echo "::endgroup::"
         done
